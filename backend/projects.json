@@ -1,0 +1,17 @@
+[
+  {"id": "microexchange", "name": "microexchange", "repo": "https://github.com/fzcLH/microexchange"},
+  {"id": "weave", "name": "weave", "repo": "https://github.com/fzcLH/weave-the-word-processor"},
+  {"id": "avscribe", "name": "avscribe", "repo": "https://github.com/fzcLH/avscribe"},
+  {"id": "willim", "name": "WillIM", "repo": "https://github.com/fzcLH/agentsmith"},
+  {"id": "gobook", "name": "gobook", "repo": "https://github.com/fzcLH/gobook"},
+  {"id": "pulse-arena", "name": "pulse arena", "repo": "https://github.com/fzcLH/pilse_arena"},
+  {"id": "movie-reservation", "name": "movie reservation", "repo": "https://github.com/fzcLH/movie-reservation-system"},
+  {"id": "brain-st", "name": "brain-st benchmark", "repo": "https://github.com/fzcLH/brain-st-benchmark"},
+  {"id": "mcpu16", "name": "mcpu16-fpga", "repo": "https://github.com/fzcLH/mcpu16-fpga"},
+  {"id": "projblocks", "name": "projblocks", "repo": "https://github.com/fzcLH/projblocks"},
+  {"id": "voting-dapp", "name": "voting dApp", "repo": "https://github.com/fzcLH/Voting-dapp"},
+  {"id": "ted", "name": "ted", "repo": "https://github.com/fzcLH/ted-terminal-editor"},
+  {"id": "vector-air", "name": "Vector Air", "repo": "https://github.com/fzcLH/vector-air"},
+  {"id": "packet", "name": "PACKET", "repo": "https://github.com/fzcLH/ecommerce-prototype"},
+  {"id": "lotr", "name": "LOTR battle simulator", "repo": "https://github.com/fzcLH/LOTR-simulator-OOP-course-project-"}
+]

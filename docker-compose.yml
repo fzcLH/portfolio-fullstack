@@ -1,0 +1,18 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - ADMIN_TOKEN=${ADMIN_TOKEN:-change-me}
+      - ALLOWED_ORIGINS=${ALLOWED_ORIGINS:-}
+      - DATA_DIR=/app/data
+      # Optional email delivery — leave unset to store messages in the DB only:
+      # - SMTP_HOST=smtp.example.com
+      # - SMTP_USER=... 
+      # - SMTP_PASS=...
+      # - CONTACT_TO=finn.chen.dev@gmail.com
+    volumes:
+      - portfolio-data:/app/data   # data only; never masks packaged application code
+volumes:
+  portfolio-data:

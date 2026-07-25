@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finn Chen — Systems &amp; AI Engineer</title>
+<meta name="description" content="Finn Chen — Computer Science student at the University of Groningen building low-latency systems and applied AI from first principles. Portfolio of 15 projects.">
+<style>
+:root{
+  --bg:#ebeeec; --panel:#f5f7f4; --panel2:#e4e8e4; --ink:#161d1b; --muted:#54615c;
+  --faint:#8a968f; --line:#d2d8d2; --line2:#c3cabf;
+  --accent:#10685a; --accent-ink:#0c4f45; --accent-soft:#10685a14; --accent-line:#10685a44;
+  --sans:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;
+  --serif:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;
+  --mono:ui-monospace,"Cascadia Code","SF Mono",Menlo,Consolas,monospace;
+  --maxw:1120px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0e1413; --panel:#151c1a; --panel2:#1c2523; --ink:#dce4df; --muted:#8f9d97;
+    --faint:#697570; --line:#26302d; --line2:#313d39;
+    --accent:#43bda2; --accent-ink:#5fd0b6; --accent-soft:#43bda21c; --accent-line:#43bda23d;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1413; --panel:#151c1a; --panel2:#1c2523; --ink:#dce4df; --muted:#8f9d97;
+  --faint:#697570; --line:#26302d; --line2:#313d39;
+  --accent:#43bda2; --accent-ink:#5fd0b6; --accent-soft:#43bda21c; --accent-line:#43bda23d;
+}
+:root[data-theme="light"]{
+  --bg:#ebeeec; --panel:#f5f7f4; --panel2:#e4e8e4; --ink:#161d1b; --muted:#54615c;
+  --faint:#8a968f; --line:#d2d8d2; --line2:#c3cabf;
+  --accent:#10685a; --accent-ink:#0c4f45; --accent-soft:#10685a14; --accent-line:#10685a44;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} *{transition:none!important; animation:none!important;} }
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--serif); line-height:1.65; font-size:17px;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.5;
+  background-image:linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size:64px 64px; -webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 0%, #000 0%, transparent 78%);
+          mask-image:radial-gradient(ellipse 90% 60% at 50% 0%, #000 0%, transparent 78%);
+}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 clamp(1.1rem,4vw,2.6rem); position:relative; z-index:1;}
+a{color:var(--accent-ink); text-decoration:none;}
+a:hover{text-decoration:underline; text-underline-offset:3px;}
+h1,h2,h3{font-family:var(--mono); line-height:1.15; font-weight:600; text-wrap:balance;}
+.mono{font-family:var(--mono);}
+.tnum{font-variant-numeric:tabular-nums;}
+:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:3px;}
+
+/* ---- nav ---- */
+header.nav{
+  position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter:blur(8px); border-bottom:1px solid var(--line);
+}
+.nav-in{max-width:var(--maxw); margin:0 auto; padding:.7rem clamp(1.1rem,4vw,2.6rem);
+  display:flex; align-items:center; gap:1.2rem;}
+.brand{font-family:var(--mono); font-weight:600; font-size:.92rem; letter-spacing:.02em; margin-right:auto;}
+.brand .tk{color:var(--accent);}
+.nav-links{display:flex; gap:.2rem; align-items:center;}
+.nav-links a{
+  font-family:var(--mono); font-size:.76rem; letter-spacing:.03em; color:var(--muted);
+  padding:.35rem .6rem; border-radius:6px; text-decoration:none;
+}
+.nav-links a:hover{color:var(--ink); background:var(--panel2); text-decoration:none;}
+.nav-links a.active{color:var(--accent-ink);}
+.iconbtn{
+  font-family:var(--mono); font-size:.9rem; cursor:pointer; color:var(--muted);
+  background:var(--panel); border:1px solid var(--line); border-radius:7px;
+  width:2rem; height:2rem; display:grid; place-items:center; padding:0;
+}
+.iconbtn:hover{color:var(--ink); border-color:var(--line2);}
+@media (max-width:720px){ .nav-links a:not(.cta){display:none;} }
+
+/* ---- hero ---- */
+.hero{padding:clamp(3rem,9vw,6.5rem) 0 2.4rem;}
+.eyebrow{font-family:var(--mono); font-size:.76rem; letter-spacing:.06em; color:var(--muted); text-transform:uppercase;}
+.eyebrow .tk{color:var(--accent);}
+.hero h1{
+  font-size:clamp(2.7rem,11vw,6.5rem); letter-spacing:-.01em; margin:.5rem 0 .1rem;
+  line-height:.94; font-weight:650;
+}
+.hero .role{font-family:var(--mono); font-size:clamp(.85rem,2.4vw,1.05rem); color:var(--accent-ink); letter-spacing:.02em; margin:.4rem 0 1.3rem;}
+.hero .lead{font-size:clamp(1.05rem,2.4vw,1.32rem); max-width:40ch; color:var(--ink); margin:0 0 1.7rem;}
+.hero .lead b{color:var(--accent-ink); font-weight:600;}
+.cta-row{display:flex; flex-wrap:wrap; gap:.6rem; margin-bottom:2.6rem;}
+.btn{
+  font-family:var(--mono); font-size:.82rem; letter-spacing:.02em; padding:.6rem 1rem;
+  border-radius:8px; border:1px solid var(--line2); background:var(--panel); color:var(--ink);
+  cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:.45rem; transition:border-color .15s, background .15s, transform .15s;
+}
+.btn:hover{border-color:var(--accent-line); background:var(--panel2); text-decoration:none; transform:translateY(-1px);}
+.btn.primary{background:var(--accent); border-color:var(--accent); color:#fff;}
+:root[data-theme="dark"] .btn.primary{color:#08110f;}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .btn.primary{color:#08110f;} }
+.btn.primary:hover{background:var(--accent-ink); border-color:var(--accent-ink);}
+
+/* ---- spec strip ---- */
+.spec{
+  display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line);
+  border:1px solid var(--line); border-radius:12px; overflow:hidden;
+}
+.spec div{background:var(--panel); padding:1rem 1.1rem;}
+.spec b{display:block; font-family:var(--mono); font-size:clamp(1.15rem,3vw,1.7rem); font-weight:650; color:var(--accent-ink); font-variant-numeric:tabular-nums; line-height:1.1;}
+.spec span{font-family:var(--mono); font-size:.68rem; letter-spacing:.04em; color:var(--muted); text-transform:uppercase;}
+@media (max-width:680px){ .spec{grid-template-columns:repeat(2,1fr);} }
+
+/* ---- sections ---- */
+section{padding:clamp(3rem,7vw,5rem) 0; position:relative;}
+.sec-head{display:flex; align-items:baseline; gap:.9rem; margin-bottom:1.8rem;}
+.sec-head .num{font-family:var(--mono); font-size:.78rem; color:var(--accent); letter-spacing:.05em;}
+.sec-head h2{font-size:clamp(1.5rem,4vw,2.1rem); margin:0;}
+.sec-head .rule{flex:1; height:1px; background:var(--line); align-self:center;}
+.prose{max-width:64ch; font-size:1.08rem;}
+.prose b{color:var(--accent-ink);}
+
+/* ---- about facts ---- */
+.facts{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden; margin-top:2rem;}
+.facts div{background:var(--panel); padding:.9rem 1rem;}
+.facts dt{font-family:var(--mono); font-size:.66rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-bottom:.25rem;}
+.facts dd{margin:0; font-family:var(--mono); font-size:.86rem; color:var(--ink);}
+
+/* ---- filter ---- */
+.filter{display:flex; flex-wrap:wrap; gap:.45rem; margin-bottom:1.6rem;}
+.filter button{
+  font-family:var(--mono); font-size:.76rem; letter-spacing:.02em; padding:.4rem .8rem;
+  border-radius:999px; border:1px solid var(--line2); background:transparent; color:var(--muted); cursor:pointer; transition:all .15s;
+}
+.filter button:hover{color:var(--ink); border-color:var(--accent-line);}
+.filter button[aria-pressed="true"]{background:var(--accent); border-color:var(--accent); color:#fff;}
+:root[data-theme="dark"] .filter button[aria-pressed="true"]{color:#08110f;}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .filter button[aria-pressed="true"]{color:#08110f;} }
+.filter .count{color:var(--faint); font-family:var(--mono); font-size:.72rem; margin-left:.3rem;}
+
+/* ---- project grid ---- */
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:1rem;}
+.card{
+  background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:1.15rem 1.2rem 1rem;
+  display:flex; flex-direction:column; gap:.55rem; position:relative; overflow:hidden;
+  transition:border-color .18s, transform .18s, box-shadow .18s;
+}
+.card::before{content:""; position:absolute; left:0; top:0; bottom:0; width:2px; background:var(--accent); opacity:0; transition:opacity .18s;}
+.card:hover{border-color:var(--accent-line); transform:translateY(-3px); box-shadow:0 10px 30px -18px var(--accent);}
+.card:hover::before{opacity:1;}
+.card .k{display:flex; align-items:baseline; justify-content:space-between; gap:.6rem;}
+.card h3{font-size:1.02rem; margin:0; letter-spacing:-.01em;}
+.card .idx{font-family:var(--mono); font-size:.7rem; color:var(--faint);}
+.card .desc{font-size:.95rem; color:var(--ink); margin:0; flex:1;}
+.card .metric{font-family:var(--mono); font-size:.74rem; color:var(--accent-ink); letter-spacing:.01em; padding:.28rem .5rem; background:var(--accent-soft); border-radius:6px; align-self:flex-start; font-variant-numeric:tabular-nums;}
+.card .tags{display:flex; flex-wrap:wrap; gap:.3rem;}
+.card .tags span{font-family:var(--mono); font-size:.66rem; color:var(--muted); border:1px solid var(--line2); border-radius:5px; padding:.1rem .38rem;}
+.card .links{display:flex; gap:.9rem; margin-top:.2rem; padding-top:.7rem; border-top:1px dashed var(--line);}
+.card .links a{font-family:var(--mono); font-size:.74rem; color:var(--muted);}
+.card .links a:hover{color:var(--accent-ink);}
+.card .links .like{margin-left:auto; display:none; align-items:center; gap:.32rem; font-family:var(--mono); font-size:.74rem; color:var(--muted); background:none; border:0; cursor:pointer; padding:0;}
+.card .links .like.on{display:inline-flex;}
+.card .links .like:hover{color:var(--accent-ink);}
+.card .links .like .heart{transition:transform .15s;}
+.card .links .like[aria-pressed="true"] .heart{color:var(--accent); transform:scale(1.15);}
+.card .links .like .n{font-variant-numeric:tabular-nums;}
+.card[hidden]{display:none;}
+
+/* contact form */
+.contact-wrap{display:grid; grid-template-columns:1.1fr .9fr; gap:1.4rem; margin-top:1.6rem; align-items:start;}
+@media (max-width:760px){ .contact-wrap{grid-template-columns:1fr;} }
+form.contact{display:flex; flex-direction:column; gap:.7rem; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:1.2rem; position:relative;}
+form.contact label{font-family:var(--mono); font-size:.68rem; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); margin-bottom:-.35rem;}
+form.contact input, form.contact textarea{
+  font-family:var(--serif); font-size:.98rem; color:var(--ink); background:var(--bg);
+  border:1px solid var(--line2); border-radius:8px; padding:.6rem .7rem; width:100%; resize:vertical;
+}
+form.contact input:focus, form.contact textarea:focus{outline:2px solid var(--accent); outline-offset:1px; border-color:var(--accent);}
+form.contact .hp{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;}
+form.contact button{align-self:flex-start; margin-top:.2rem;}
+form.contact button[disabled]{opacity:.6; cursor:progress;}
+.formnote{font-family:var(--mono); font-size:.78rem; min-height:1.2em; margin:0;}
+.formnote.ok{color:var(--accent-ink);}
+.formnote.err{color:#c0392b;}
+:root[data-theme="dark"] .formnote.err{color:#f0857a;}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .formnote.err{color:#f0857a;} }
+
+/* reveal — never hide content for reduced-motion users */
+html.js .reveal{opacity:0; transform:translateY(14px);}
+html.js .reveal.in{opacity:1; transform:none; transition:opacity .5s ease, transform .5s ease;}
+@media (prefers-reduced-motion: reduce){ html.js .reveal{opacity:1; transform:none;} }
+
+/* ---- skills ---- */
+.skills{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1rem;}
+.skillcol{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:1.05rem 1.15rem;}
+.skillcol h3{font-size:.82rem; letter-spacing:.04em; text-transform:uppercase; color:var(--accent-ink); margin:0 0 .7rem;}
+.skillcol .chips{display:flex; flex-wrap:wrap; gap:.35rem;}
+.skillcol .chips span{font-family:var(--mono); font-size:.74rem; color:var(--ink); background:var(--panel2); border:1px solid var(--line); border-radius:6px; padding:.2rem .5rem;}
+
+/* ---- timeline ---- */
+.timeline{border-left:2px solid var(--line); margin-left:.4rem; display:flex; flex-direction:column; gap:1.8rem;}
+.tl{position:relative; padding-left:1.6rem;}
+.tl::before{content:""; position:absolute; left:-7px; top:.35rem; width:12px; height:12px; border-radius:50%; background:var(--bg); border:2px solid var(--accent);}
+.tl .when{font-family:var(--mono); font-size:.72rem; color:var(--accent); letter-spacing:.03em;}
+.tl h3{font-size:1.05rem; margin:.2rem 0 .1rem;}
+.tl .org{font-family:var(--mono); font-size:.78rem; color:var(--muted); margin-bottom:.5rem;}
+.tl p{margin:.3rem 0 0; font-size:.98rem; color:var(--ink); max-width:62ch;}
+
+/* ---- deep dive callout ---- */
+.callout{
+  background:var(--accent-soft); border:1px solid var(--accent-line); border-radius:14px;
+  padding:1.4rem 1.5rem; display:flex; flex-wrap:wrap; align-items:center; gap:1rem 1.5rem; justify-content:space-between;
+}
+.callout .t{max-width:52ch;}
+.callout h3{margin:0 0 .3rem; font-size:1.1rem;}
+.callout p{margin:0; font-size:.98rem; color:var(--muted);}
+
+/* ---- contact ---- */
+.contact-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1rem; margin-top:1.6rem;}
+.contact-grid a{
+  display:flex; flex-direction:column; gap:.2rem; background:var(--panel); border:1px solid var(--line);
+  border-radius:12px; padding:1rem 1.1rem; text-decoration:none; transition:border-color .15s, transform .15s;
+}
+.contact-grid a:hover{border-color:var(--accent-line); transform:translateY(-2px); text-decoration:none;}
+.contact-grid .l{font-family:var(--mono); font-size:.66rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted);}
+.contact-grid .v{font-family:var(--mono); font-size:.9rem; color:var(--ink); word-break:break-all;}
+
+footer{border-top:1px solid var(--line); padding:2rem 0 3rem; margin-top:2rem;}
+footer .in{display:flex; flex-wrap:wrap; gap:.6rem 1.4rem; justify-content:space-between; align-items:center; font-family:var(--mono); font-size:.74rem; color:var(--faint);}
+</style>
+</head>
+<body>
+<script>
+(function(){
+  var d=document.documentElement; d.classList.add('js');
+  try{ var t=localStorage.getItem('theme'); if(t){ d.setAttribute('data-theme',t); } }catch(e){}
+})();
+</script>
+
+<header class="nav">
+  <div class="nav-in">
+    <span class="brand">finn<span class="tk">.</span>chen<span class="tk">()</span></span>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#about">about</a>
+      <a href="#work">work</a>
+      <a href="#skills">skills</a>
+      <a href="#experience">experience</a>
+      <a href="#contact">contact</a>
+      <a href="project-wiki.html" class="cta">deep&nbsp;dives&nbsp;↗</a>
+    </nav>
+    <button class="iconbtn" id="themeBtn" aria-label="Toggle colour theme" title="Toggle theme">◐</button>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <p class="eyebrow"><span class="tk">//</span> Computer Science @ University of Groningen — expected 2028</p>
+    <h1>FINN&nbsp;CHEN</h1>
+    <p class="role">low-latency systems&nbsp;&nbsp;·&nbsp;&nbsp;applied AI&nbsp;&nbsp;·&nbsp;&nbsp;built from first principles</p>
+    <p class="lead">I build systems from the data structures up — a C++ matching engine at <b>70-nanosecond</b> latency, a CPU from logic gates, a neural network hand-written in <b>WebAssembly</b> — and I measure instead of claiming.</p>
+    <div class="cta-row">
+      <a href="#work" class="btn primary">View the work</a>
+      <a href="https://github.com/fzcLH" class="btn" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="project-wiki.html" class="btn">Technical deep-dives ↗</a>
+      <a href="mailto:finn.chen.dev@gmail.com" class="btn">Email ↗</a>
+    </div>
+    <div class="spec reveal">
+      <div><b class="tnum">15</b><span>projects shipped</span></div>
+      <div><b class="tnum">8.3<span style="font-size:.6em;color:var(--muted)">/10</span></b><span>weighted average</span></div>
+      <div><b class="tnum">70 ns</b><span>p50, matching engine</span></div>
+      <div><b>Summer&nbsp;’27</b><span>available for internships</span></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="sec-head"><span class="num">01</span><h2>About</h2><span class="rule"></span></div>
+    <div class="prose">
+      <p>I'm a second-year Computer Science student at the University of Groningen, focused on <b>low-latency systems</b> and <b>applied AI</b>. I'm drawn to the layer most people abstract away — cache lines, wire protocols, logic gates, training loops — and I build the core mechanism myself so I actually understand it, then write tests and benchmarks that can defend a refactor.</p>
+      <p>Right now I'm an <b>AI Engineer Intern</b> shipping streamed-LLM features to production, I tutor first-years in formal program verification, and I'm looking for a <b>Summer 2027</b> internship in systems, quant engineering, or applied AI.</p>
+    </div>
+    <dl class="facts reveal">
+      <div><dt>Location</dt><dd>Groningen, Netherlands</dd></div>
+      <div><dt>Focus</dt><dd>Low-latency · applied AI</dd></div>
+      <div><dt>Currently</dt><dd>AI Engineer Intern</dd></div>
+      <div><dt>Languages</dt><dd>EN · 中文 · 粵語</dd></div>
+      <div><dt>Available</dt><dd>Summer 2027 (28届)</dd></div>
+    </dl>
+  </section>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="sec-head"><span class="num">02</span><h2>Selected work</h2><span class="rule"></span></div>
+    <p class="prose" style="margin-bottom:1.4rem;">Fifteen projects across every layer of the stack — from RTL to serverless cloud. Filter by area; each card links to the code, and the strongest have a full technical deep-dive.</p>
+    <div class="filter" id="filter" role="group" aria-label="Filter projects by area">
+      <button data-cat="all" aria-pressed="true">All<span class="count">15</span></button>
+      <button data-cat="systems" aria-pressed="false">Systems</button>
+      <button data-cat="ai" aria-pressed="false">AI &amp; ML</button>
+      <button data-cat="backend" aria-pressed="false">Backend</button>
+      <button data-cat="web" aria-pressed="false">Web</button>
+      <button data-cat="hardware" aria-pressed="false">Hardware</button>
+      <button data-cat="apps" aria-pressed="false">Apps</button>
+    </div>
+    <div class="grid" id="grid">
+
+      <article class="card reveal" data-id="microexchange" data-cat="systems">
+        <div class="k"><h3>microexchange</h3><span class="idx">01</span></div>
+        <p class="desc">Limit order book &amp; matching engine in header-only C++20 — price-time priority, O(1) cancels via a cache-conscious order arena, no allocation on the hot path.</p>
+        <span class="metric">~15M ops/s · p50 70 ns</span>
+        <div class="tags"><span>C++20</span><span>epoll</span><span>TCP</span><span>ASan/UBSan</span></div>
+        <div class="links"><a href="https://github.com/fzcLH/microexchange" target="_blank" rel="noopener">Code ↗</a><a href="project-wiki.html#mx">Deep dive ↗</a></div>
+      </article>
+
+      <article class="card reveal" data-id="weave" data-cat="ai web">
+        <div class="k"><h3>weave</h3><span class="idx">02</span></div>
+        <p class="desc">A single-file word processor with a from-scratch neural word predictor, trained live in the page — hand-written WASM kernels with zero-copy tensors. Built as dyslexia assistive tech.</p>
+        <span class="metric">~100k params · 97 KB · offline</span>
+        <div class="tags"><span>JavaScript</span><span>WebAssembly</span><span>WebGPU</span></div>
+        <div class="links"><a href="https://github.com/fzcLH/weave-the-word-processor" target="_blank" rel="noopener">Code ↗</a><a href="project-wiki.html#we">Deep dive ↗</a></div>
+      </article>
+
+      <article class="card reveal" data-id="avscribe" data-cat="ai">
+        <div class="k"><h3>avscribe</h3><span class="idx">03</span></div>
+        <p class="desc">Audio-visual transcription: lip-movement analysis picks the speakers, offline Whisper picks the words. Adaptive signal processing rejects smiles, yawns, and jitter.</p>
+        <span class="metric">46 tests · Py 3.10–3.12</span>
+        <div class="tags"><span>Python</span><span>MediaPipe</span><span>Whisper</span></div>
+        <div class="links"><a href="https://github.com/fzcLH/avscribe" target="_blank" rel="noopener">Code ↗</a><a href="project-wiki.html#av">Deep dive ↗</a></div>
+      </article>
+
+      <article class="card reveal" data-id="willim" data-cat="systems backend">
+        <div class="k"><h3>WillIM</h3><span class="idx">04</span></div>
+        <p class="desc">Enterprise instant-messaging platform: a Netty TCP server, web admin, Qt desktop and Flutter mobile clients, all speaking one self-designed protocol. Deploys with Docker + coturn.</p>
+        <span class="metric">4 clients · 31 e2e assertions</span>
+        <div class="tags"><span>Java/Netty</span><span>Qt</span><span>Flutter</span><span>Docker</span></div>
+        <div class="links"><a href="https://github.com/fzcLH/agentsmith" target="_blank" rel="noopener">Code ↗</a><a href="project-wiki.html#im">Deep dive ↗</a></div>
+      </article>
+
+      <article class="card reveal" data-id="gobook" data-cat="systems backend">
+        <div class="k"><h3>gobook</h3><span class="idx">05</span></div>
+        <p class="desc">The order book again, in Go, behind a REST API — the matching engine deliberately decoupled from the transport and its concurrency proven correct under the race detector.</p>
+        <span class="metric">400 concurrent submits · -race clean</span>
+        <div class="tags"><span>Go</span><span>chi</span><span>RWMutex</span></div>
+        <div class="links"><a href="https://github.com/fzcLH/gobook" target="_blank" rel="noopener">Code ↗</a><a href="project-wiki.html#gb">Deep dive ↗</a></div>
+      </article>
+
+      <article class="card reveal" data-id="pulse-arena" data-cat="backend web">
+        <div class="k"><h3>pulse arena</h3><span class="idx">06</span></div>
+        <p class="desc">A global aim trainer whose real problem is a million-scale leaderboard — write-sharded on DynamoDB so no partition goes hot, with parallel scatter-gather reads.</p>
+        <span class="metric">sharded · read fan-out = N</span>
+        <div class="tags"><span>Next.js</span><span>React</span><span>AWS DynamoDB</span></div>
+        <div class="links"><a href="https://github.com/fzcLH/pilse_arena" target="_blank" rel="noopener">Code ↗</a><a href="project-wiki.html#pa">Deep dive ↗</a></div>
+      </article>
+
+      <article class="card reveal" data-id="movie-reservation" data-cat="backend">
+        <div class="k"><h3>movie reservation</h3><span class="idx">07</span></div>
+        <p class="desc">A cinema-booking backend that makes double-booking <em>impossible at the database layer</em> — a seat is held iff a row exists under a UNIQUE constraint, with lazy hold expiry.</p>
+        <span class="metric">UNIQUE invariant · 26 tests</span>
+        <div class="tags"><span>Python</span><span>FastAPI</span><span>raw SQL</span></div>
+        <div class="links"><a href="https://github.com/fzcLH/movie-reservation-system" target="_blank" rel="noopener">Code ↗</a><a href="project-wiki.html#mv">Deep dive ↗</a></div>
+      </article>
+
+      <article class="card reveal" data-id="brain-st" data-cat="ai">
+        <div class="k"><h3>brain-st benchmark</h3><span class="idx">08</span></div>
+        <p class="desc">A PyTorch benchmark predicting gene expression from histology across four image backbones — with leakage-safe slide-level splits, a real baseline, and a synthetic sanity dataset.</p>
+        <span class="metric">leakage-safe · 4 backbones</span>
+        <div class="tags"><span>PyTorch</span><span>ResNet/ViT</span><span>GNN</span></div>
+        <div class="links"><a href="https://github.com/fzcLH/brain-st-benchmark" target="_blank" rel="noopener">Code ↗</a><a href="project-wiki.html#bs">Deep dive ↗</a></div>
+      </article>
+
+      <article class="card reveal" data-id="mcpu16" data-cat="hardware">
+        <div class="k"><h3>mcpu16-fpga</h3><span class="idx">09</span></div>
+        <p class="desc">A 16-bit soft-core CPU with its own ISA and two-pass assembler, plus an FSM and FIR filter — verified against golden models in simulation and synthesized to a DE10-Lite.</p>
+        <span class="metric">custom ISA · on real silicon</span>
+        <div class="tags"><span>Verilog</span><span>Icarus</span><span>Quartus</span></div>
+        <div class="links"><a href="https://github.com/fzcLH/mcpu16-fpga" target="_blank" rel="noopener">Code ↗</a><a href="project-wiki.html#hw">Deep dive ↗</a></div>
+      </article>
+
+      <article class="card reveal" data-id="projblocks" data-cat="web apps">
+        <div class="k"><h3>projblocks</h3><span class="idx">10</span></div>
+        <p class="desc">A Three.js spatial puzzle — stack blocks until three orthographic views match the target — with the game logic isolated in a pure, Node-tested state layer decoupled from rendering.</p>
+        <span class="metric">pure logic layer · Node-tested</span>
+        <div class="tags"><span>Three.js</span><span>WebGL</span></div>
+        <div class="links"><a href="https://github.com/fzcLH/projblocks" target="_blank" rel="noopener">Code ↗</a><a href="project-wiki.html#pb">Deep dive ↗</a></div>
+      </article>
+
+      <article class="card reveal" data-id="voting-dapp" data-cat="web">
+        <div class="k"><h3>voting dApp</h3><span class="idx">11</span></div>
+        <p class="desc">A gas-optimised Solidity voting contract — one-vote-per-address, deadline-based closing, events instead of on-chain history — with a React/ethers.js front end, deployed to Sepolia.</p>
+        <span class="metric">O(1) double-vote check</span>
+        <div class="tags"><span>Solidity</span><span>Hardhat</span><span>ethers.js</span></div>
+        <div class="links"><a href="https://github.com/fzcLH/Voting-dapp" target="_blank" rel="noopener">Code ↗</a><a href="project-wiki.html#more">Deep dive ↗</a></div>
+      </article>
+
+      <article class="card reveal" data-id="ted" data-cat="systems">
+        <div class="k"><h3>ted</h3><span class="idx">12</span></div>
+        <p class="desc">A dependency-free terminal text editor in C — raw-mode input, hand-decoded VT100 escapes, per-row dynamic buffers, and single-<code>write()</code> frame rendering. No ncurses.</p>
+        <span class="metric">zero dependencies</span>
+        <div class="tags"><span>C11</span><span>POSIX</span></div>
+        <div class="links"><a href="https://github.com/fzcLH/ted-terminal-editor" target="_blank" rel="noopener">Code ↗</a><a href="project-wiki.html#more">Deep dive ↗</a></div>
+      </article>
+
+      <article class="card reveal" data-id="vector-air" data-cat="web">
+        <div class="k"><h3>Vector Air</h3><span class="idx">13</span></div>
+        <p class="desc">A six-step flight-booking funnel built with no framework — deterministic seeded data and a single-file build, assembled from primitives rather than reaching for React.</p>
+        <span class="metric">framework-free · single-file</span>
+        <div class="tags"><span>Vanilla JS</span></div>
+        <div class="links"><a href="https://github.com/fzcLH/vector-air" target="_blank" rel="noopener">Code ↗</a><a href="project-wiki.html#more">Deep dive ↗</a></div>
+      </article>
+
+      <article class="card reveal" data-id="packet" data-cat="web backend">
+        <div class="k"><h3>PACKET</h3><span class="idx">14</span></div>
+        <p class="desc">A React + FastAPI + MySQL storefront whose checkout validates stock under <code>SELECT … FOR UPDATE</code> row locks, so concurrent orders can't oversell. Containerised with Docker Compose.</p>
+        <span class="metric">oversell-safe checkout</span>
+        <div class="tags"><span>React</span><span>FastAPI</span><span>MySQL</span></div>
+        <div class="links"><a href="https://github.com/fzcLH/ecommerce-prototype" target="_blank" rel="noopener">Code ↗</a><a href="project-wiki.html#more">Deep dive ↗</a></div>
+      </article>
+
+      <article class="card reveal" data-id="lotr" data-cat="apps">
+        <div class="k"><h3>LOTR battle simulator</h3><span class="idx">15</span></div>
+        <p class="desc">A turn-based battle simulation with a custom Swing GUI and a graph-based map editor, built on MVC + Observer with a hand-written JSON serialiser. Classical OO done properly.</p>
+        <span class="metric">MVC + Observer</span>
+        <div class="tags"><span>Java</span><span>Swing</span></div>
+        <div class="links"><a href="https://github.com/fzcLH/LOTR-simulator-OOP-course-project-" target="_blank" rel="noopener">Code ↗</a><a href="project-wiki.html#more">Deep dive ↗</a></div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- DEEP DIVES CALLOUT -->
+  <section id="deepdives" style="padding-top:0;">
+    <div class="callout reveal">
+      <div class="t">
+        <h3>Want the engineering, not the summary?</h3>
+        <p>Every major project has a Karpathy-style deep-dive — architecture, the decisions behind it, and a tiered interview-style Q&amp;A bank. ~177 questions with model answers, all grounded in the actual code.</p>
+      </div>
+      <a href="project-wiki.html" class="btn primary">Open the deep-dive wiki ↗</a>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="sec-head"><span class="num">03</span><h2>Skills</h2><span class="rule"></span></div>
+    <div class="skills">
+      <div class="skillcol reveal"><h3>Systems &amp; low-latency</h3><div class="chips"><span>C++20</span><span>cache-conscious design</span><span>arena allocation</span><span>epoll / POSIX sockets</span><span>binary wire protocols</span><span>latency percentiles</span><span>ASan / UBSan</span></div></div>
+      <div class="skillcol reveal"><h3>Languages</h3><div class="chips"><span>C</span><span>C++20</span><span>Go</span><span>Java</span><span>Python</span><span>TypeScript</span><span>Solidity</span><span>Verilog</span><span>Dafny</span></div></div>
+      <div class="skillcol reveal"><h3>AI &amp; machine learning</h3><div class="chips"><span>PyTorch</span><span>nets from scratch</span><span>WASM / WebGPU kernels</span><span>LLM integration (SSE)</span><span>structured-output validation</span><span>MediaPipe / OpenCV</span><span>Whisper</span></div></div>
+      <div class="skillcol reveal"><h3>Backend &amp; web</h3><div class="chips"><span>FastAPI</span><span>Netty</span><span>chi (Go)</span><span>Next.js / React</span><span>Flutter</span><span>Supabase Edge Functions</span><span>MySQL / SQLite</span><span>AWS DynamoDB</span></div></div>
+      <div class="skillcol reveal"><h3>Engineering practice</h3><div class="chips"><span>unit / property / fuzz tests</span><span>CI (GitHub Actions)</span><span>race detection</span><span>DB-level correctness</span><span>benchmarking</span><span>technical writing</span></div></div>
+      <div class="skillcol reveal"><h3>Hardware &amp; tools</h3><div class="chips"><span>Verilog RTL</span><span>custom-ISA CPU</span><span>FPGA (Intel MAX 10)</span><span>Git</span><span>Linux</span><span>Docker</span><span>CMake</span></div></div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="sec-head"><span class="num">04</span><h2>Experience</h2><span class="rule"></span></div>
+    <div class="timeline">
+      <div class="tl reveal">
+        <div class="when">JUL 2026 — PRESENT</div>
+        <h3>AI Engineer Intern</h3>
+        <div class="org">AI-agent application team · LLM integration</div>
+        <p>Shipping two production LLM features end-to-end on a Flutter + Supabase Edge Functions stack: real-time streamed generation over SSE, and schema-constrained structured generation validated server-side. JWT-verified endpoints, typed cross-repo API contracts, and a tested stream-consuming state layer with cancellation semantics.</p>
+      </div>
+      <div class="tl reveal">
+        <div class="when">Oct 2025 — PRESENT</div>
+        <h3>Peer Tutor — Logic &amp; Program Verification</h3>
+        <div class="org">University of Groningen</div>
+        <p>Tutor first-year students in formal logic and Dafny program verification — loop invariants, termination arguments, and Hoare-style reasoning about pre- and post-conditions — translating abstract correctness concepts into plain language and worked examples.</p>
+      </div>
+      <div class="tl reveal">
+        <div class="when">Nov 2025</div>
+        <h3>1st Place — Belsimpel Mini Hackathon</h3>
+        <div class="org">Belsimpel (Gomibo Group), Groningen</div>
+        <p>Won first place building a working webshop prototype under tight time constraints; owned the controller component and checkout flow, integrating a React front end with a Python (FastAPI) backend and MySQL, containerised with Docker Compose.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION note inside experience-ish -->
+  <section id="education" style="padding-top:0;">
+    <div class="timeline">
+      <div class="tl reveal">
+        <div class="when">Sep 2025 — 2028 (EXPECTED)</div>
+        <h3>BSc Computer Science</h3>
+        <div class="org">University of Groningen · weighted average ≈ 8.3/10</div>
+        <p>Selected grades: Introduction to Logic 9.5, Calculus 9.5, Computer Architecture 9, Programming Fundamentals 8, Algorithms &amp; Data Structures in C 7.5. Focus areas: low-latency systems, applied AI, and clear technical writing.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="sec-head"><span class="num">05</span><h2>Get in touch</h2><span class="rule"></span></div>
+    <p class="prose">Open to Summer 2027 internships in systems, quantitative engineering, and applied AI — and always happy to talk about any of the projects above.</p>
+    <div class="contact-wrap">
+      <form class="contact" id="contactForm" novalidate>
+        <label for="cf-name">Name</label>
+        <input id="cf-name" name="name" type="text" maxlength="120" autocomplete="name" required>
+        <label for="cf-email">Email</label>
+        <input id="cf-email" name="email" type="email" maxlength="200" autocomplete="email" required>
+        <label for="cf-msg">Message</label>
+        <textarea id="cf-msg" name="message" rows="5" maxlength="4000" required></textarea>
+        <div class="hp" aria-hidden="true"><label for="cf-web">Leave this empty</label><input id="cf-web" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <button type="submit" class="btn primary" id="cf-send">Send message</button>
+        <p class="formnote" id="cf-note" role="status" aria-live="polite"></p>
+      </form>
+      <div class="contact-grid" style="grid-template-columns:1fr; margin-top:0;">
+        <a href="mailto:finn.chen.dev@gmail.com"><span class="l">Email</span><span class="v">finn.chen.dev@gmail.com</span></a>
+        <a href="https://github.com/fzcLH" target="_blank" rel="noopener"><span class="l">GitHub</span><span class="v">github.com/fzcLH</span></a>
+        <a href="https://www.linkedin.com/in/finn-chen-805120346/" target="_blank" rel="noopener"><span class="l">LinkedIn</span><span class="v">in/finn-chen-805120346</span></a>
+        <a href="project-wiki.html"><span class="l">Technical wiki</span><span class="v">Project deep-dives ↗</span></a>
+      </div>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="in">
+      <span>© <span class="tnum">2026</span> Finn Chen — built from scratch, like everything here.</span>
+      <span id="viewcount" hidden><span class="tnum" id="viewnum">0</span> views</span>
+      <span>Groningen, NL · <a href="https://github.com/fzcLH" target="_blank" rel="noopener">github.com/fzcLH</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  // theme toggle
+  var btn=document.getElementById('themeBtn');
+  function current(){
+    if(root.getAttribute('data-theme')) return root.getAttribute('data-theme');
+    return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark':'light';
+  }
+  btn.addEventListener('click', function(){
+    var next = current()==='dark' ? 'light':'dark';
+    root.setAttribute('data-theme', next);
+    try{ localStorage.setItem('theme', next); }catch(e){}
+  });
+
+  // project filter
+  var grid=document.getElementById('grid');
+  var cards=Array.prototype.slice.call(grid.querySelectorAll('.card'));
+  var fbtns=Array.prototype.slice.call(document.querySelectorAll('#filter button'));
+  fbtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var cat=b.getAttribute('data-cat');
+      fbtns.forEach(function(x){ x.setAttribute('aria-pressed', x===b?'true':'false'); });
+      cards.forEach(function(c){
+        var show = cat==='all' || (' '+c.getAttribute('data-cat')+' ').indexOf(' '+cat+' ')>-1;
+        c.hidden = !show;
+      });
+    });
+  });
+
+  // scroll reveal
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+    // failsafe: nothing stays invisible even if the observer misses an element
+    setTimeout(function(){ document.querySelectorAll('.reveal:not(.in)').forEach(function(el){ el.classList.add('in'); }); }, 1400);
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+
+  // active nav on scroll
+  var links=Array.prototype.slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
+  var secs=links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); }).filter(Boolean);
+  function onScroll(){
+    var y=window.scrollY+120, cur=null;
+    secs.forEach(function(s){ if(s.offsetTop<=y) cur=s.id; });
+    links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href')==='#'+cur); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  /* ---------- backend integration (all optional, degrades gracefully) ---------- */
+  // API base: same origin when served by the backend; override with window.API_BASE
+  // if the static site is hosted separately from the API.
+  var API = (window.API_BASE || '').replace(/\/$/, '');
+  function api(path){ return API + path; }
+  function jfetch(path, opts){
+    return fetch(api(path), Object.assign({headers:{'Content-Type':'application/json'}}, opts))
+      .then(function(r){ if(!r.ok) throw r; return r.json(); });
+  }
+  var liked = {};
+  try{ liked = JSON.parse(localStorage.getItem('liked')||'{}'); }catch(e){}
+
+  // 1) likes: fetch counts, reveal a like button on each card, wire clicks
+  jfetch('/api/projects').then(function(list){
+    var byId = {}; list.forEach(function(p){ byId[p.id]=p; });
+    document.querySelectorAll('.card[data-id]').forEach(function(card){
+      var id = card.getAttribute('data-id'); var p = byId[id]; if(!p) return;
+      var links = card.querySelector('.links');
+      var btn = document.createElement('button');
+      btn.type='button'; btn.className='like on'; btn.setAttribute('aria-pressed', liked[id]?'true':'false');
+      btn.setAttribute('aria-label','Like '+id);
+      btn.innerHTML='<span class="heart">♥</span><span class="n">'+p.likes+'</span>';
+      links.appendChild(btn);
+      btn.addEventListener('click', function(){
+        if(liked[id]){ return; } // one like per browser
+        var n = btn.querySelector('.n');
+        n.textContent = (parseInt(n.textContent,10)||0)+1;   // optimistic
+        btn.setAttribute('aria-pressed','true');
+        liked[id]=1; try{ localStorage.setItem('liked', JSON.stringify(liked)); }catch(e){}
+        jfetch('/api/projects/'+encodeURIComponent(id)+'/like', {method:'POST'})
+          .then(function(res){ n.textContent = res.likes; })
+          .catch(function(){ /* keep optimistic value */ });
+      });
+    });
+  }).catch(function(){ /* no backend — cards stay as static links */ });
+
+  // 2) view counter
+  jfetch('/api/view', {method:'POST'}).then(function(res){
+    var el=document.getElementById('viewcount');
+    document.getElementById('viewnum').textContent = res.views.toLocaleString();
+    el.hidden=false;
+  }).catch(function(){});
+
+  // 3) contact form -> POST /api/contact, with mailto fallback if the API is down
+  var form=document.getElementById('contactForm');
+  if(form){
+    var note=document.getElementById('cf-note'), send=document.getElementById('cf-send');
+    form.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      note.className='formnote'; note.textContent='';
+      var payload={
+        name: form.name.value.trim(), email: form.email.value.trim(),
+        message: form.message.value.trim(), website: form.website.value
+      };
+      if(!payload.name || !payload.email || !payload.message){
+        note.className='formnote err'; note.textContent='Please fill in name, email, and message.'; return;
+      }
+      send.disabled=true; note.textContent='Sending…';
+      jfetch('/api/contact', {method:'POST', body:JSON.stringify(payload)})
+        .then(function(){
+          form.reset(); note.className='formnote ok';
+          note.textContent='Thanks — your message reached me. I’ll reply soon.';
+        })
+        .catch(function(err){
+          note.className='formnote err';
+          if(err && err.status===429){ note.textContent='That’s a few messages already — please try again shortly.'; }
+          else if(err && err.status===422){ note.textContent='Please check your email address and try again.'; }
+          else {
+            // API unreachable (e.g. static-only hosting): fall back to email client
+            note.textContent='Opening your email app instead…';
+            var subj=encodeURIComponent('Portfolio message from '+payload.name);
+            var bodyt=encodeURIComponent(payload.message+'\n\n— '+payload.name+' <'+payload.email+'>');
+            window.location.href='mailto:finn.chen.dev@gmail.com?subject='+subj+'&body='+bodyt;
+          }
+        })
+        .finally(function(){ send.disabled=false; });
+    });
+  }
+})();
+</script>
+</body>
+</html>
